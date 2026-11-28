@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Your cart · Kiln ceramics studio</title>
+    <meta name="description" content="Review the handmade stoneware in your cart, change quantities and see how close you are to free shipping." />
+    <meta property="og:title" content="Your cart · Kiln ceramics studio" />
+    <!-- @include head -->
+    <script type="module" src="/src/pages/cart.ts"></script>
+  </head>
+  <body data-page="cart" data-render="sync">
+    <!-- @include header -->
+    <main id="main" class="wrap cart-page">
+      <header class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="%BASE%">Home</a></li>
+            <li><a href="%BASE%shop/">Shop</a></li>
+            <li><span aria-current="page">Cart</span></li>
+          </ol>
+        </nav>
+        <h1 tabindex="-1" data-cart-title>Your cart</h1>
+        <p class="lede" data-cart-intro></p>
+      </header>
+      <div data-cart-page></div>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

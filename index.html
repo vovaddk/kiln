@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kiln · Handmade stoneware from a small studio in Lviv</title>
+    <meta name="description" content="Small-batch stoneware mugs, bowls, plates and vases, thrown by hand and fired to cone 10 in a two-wheel studio in Lviv. Fictional studio, portfolio layout." />
+    <meta property="og:title" content="Kiln · Handmade stoneware from a small studio in Lviv" />
+    <!-- @include head -->
+    <script type="module" src="/src/pages/home.ts"></script>
+  </head>
+  <body data-page="home">
+    <!-- @include header -->
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__inner wrap">
+          <div class="hero__copy">
+            <p class="ticket"><span>Firing No. 047</span><span>Unloaded 21 Nov</span><span>38 pieces</span></p>
+            <h1 id="hero-title">Thrown slow.<br /><em>Fired hot.</em></h1>
+            <p class="lede">Small-batch stoneware from a two-wheel studio in Lviv. Every piece spends fourteen hours in our gas kiln at 1,300&nbsp;°C and comes out a little different from the last.</p>
+            <div class="hero__actions">
+              <a class="btn btn--accent btn--lg" href="%BASE%shop/?sort=newest">Shop the latest firing</a>
+              <a class="btn btn--ghost btn--lg" href="%BASE%about/">How we make it</a>
+            </div>
+            <dl class="hero__facts">
+              <div><dt>Firings a year</dt><dd>12</dd></div>
+              <div><dt>Peak temperature</dt><dd>1,300&nbsp;°C</dd></div>
+              <div><dt>Free shipping</dt><dd>over €120</dd></div>
+            </dl>
+          </div>
+          <div class="hero__art">
+            <!-- @render hero-art -->
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" aria-labelledby="forms-title">
+        <div class="section-head">
+          <h2 id="forms-title">Shop by form</h2>
+          <p>Six shapes we keep coming back to. Each one is thrown on the wheel, trimmed by hand and signed on the foot.</p>
+        </div>
+        <ul class="cat-tiles" role="list">
+          <!-- @render category-tiles -->
+        </ul>
+      </section>
+
+      <section class="section wrap" aria-labelledby="fresh-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Out of the kiln on 21 November</p>
+            <h2 id="fresh-title">Fresh from firing №047</h2>
+          </div>
+          <a class="btn btn--ghost" href="%BASE%shop/?sort=newest">See all new pieces</a>
+        </div>
+        <div data-featured-status></div>
+        <ul class="product-grid product-grid--compact" role="list" data-featured aria-busy="true" aria-labelledby="fresh-title">
+          <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+          <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+          <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+          <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+        </ul>
+      </section>
+
+      <section class="section section--sunken" aria-labelledby="glazes-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">The glaze wall</p>
+              <h2 id="glazes-title">Eight glazes, mixed from scratch</h2>
+            </div>
+            <p>Every glaze starts as a test tile hung on the studio wall. These are the eight that survived. Pick one to see every piece wearing it.</p>
+          </div>
+          <ul class="glaze-wall" role="list">
+            <!-- @render glaze-library -->
+          </ul>
+        </div>
+      </section>
+
+      <section class="section wrap process" aria-labelledby="process-title">
+        <div class="section-head">
+          <h2 id="process-title">Twelve days from wedge to shelf</h2>
+          <p>Nothing here is slip-cast or outsourced. A mug takes twelve days and two firings before it reaches you.</p>
+        </div>
+        <ol class="process__steps" role="list">
+          <li><span class="process__day mono">Day 1</span><h3>Wedge &amp; throw</h3><p>Clay is wedged by hand to push the air out, then thrown in batches of twelve.</p></li>
+          <li><span class="process__day mono">Day 3</span><h3>Trim &amp; attach</h3><p>Leather-hard pots are trimmed, handles pulled and joined, feet signed.</p></li>
+          <li><span class="process__day mono">Day 7</span><h3>Bisque at 950&nbsp;°C</h3><p>A first slow firing turns clay into ceramic that can take a glaze.</p></li>
+          <li><span class="process__day mono">Day 10</span><h3>Glaze &amp; fire to cone&nbsp;10</h3><p>Dipped by hand, then fourteen hours in reduction. The kiln cools for two days before we open it.</p></li>
+        </ol>
+      </section>
+
+      <section class="section wrap" aria-labelledby="quote-title">
+        <figure class="pull-quote">
+          <h2 id="quote-title" class="visually-hidden">From the studio</h2>
+          <blockquote>
+            <p>We open the kiln twelve times a year and we are still surprised every time. The glaze decides the last ten per cent. We just try to give it something worth deciding about.</p>
+          </blockquote>
+          <figcaption><span class="mono">Ira &amp; Taras</span>, potters at Kiln</figcaption>
+        </figure>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Page not found · Kiln ceramics studio</title>
+    <meta name="description" content="This page cracked in the kiln. Head back to the shop or the home page." />
+    <meta property="og:title" content="Page not found · Kiln ceramics studio" />
+    <!-- @include head -->
+    <script type="module" src="/src/pages/about.ts"></script>
+  </head>
+  <body data-page="404">
+    <!-- @include header -->
+    <main id="main" class="wrap nf">
+      <div class="nf__copy">
+        <p class="eyebrow">Error 404</p>
+        <h1>This page cracked in the kiln.</h1>
+        <p class="lede">About one piece in twelve doesn’t survive the firing. This page was one of them: the link may be old, or the address has a typo.</p>
+        <div class="state__actions nf__actions">
+          <a class="btn btn--accent btn--lg" href="%BASE%shop/">Browse the shop</a>
+          <a class="btn btn--ghost btn--lg" href="%BASE%">Go to the home page</a>
+        </div>
+        <form class="nf__search" action="%BASE%shop/" method="get" role="search" aria-label="Search the shop">
+          <label for="nf-q">Or search for a piece</label>
+          <div class="inline-form">
+            <input class="input" id="nf-q" name="q" type="search" placeholder="Mug, vase, celadon…" />
+            <button class="btn" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+      <div class="nf__visual">
+        <!-- @render cracked-pot -->
+      </div>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

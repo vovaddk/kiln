@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Checkout · Kiln ceramics studio</title>
+    <meta name="description" content="Checkout for Kiln, a fictional ceramics studio. Demo only: no payment is taken and nothing is sent." />
+    <meta property="og:title" content="Checkout · Kiln ceramics studio" />
+    <!-- @include head -->
+    <script type="module" src="/src/pages/checkout.ts"></script>
+  </head>
+  <body data-page="checkout" data-render="sync">
+    <!-- @include header -->
+    <main id="main" class="wrap checkout-page">
+      <header class="page-head">
+        <ol class="steps" aria-label="Checkout progress">
+          <li class="is-done"><a href="%BASE%cart/">Cart</a></li>
+          <li aria-current="step">Details &amp; payment</li>
+          <li>Confirmation</li>
+        </ol>
+        <h1>Checkout</h1>
+      </header>
+
+      <div data-checkout-empty hidden></div>
+
+      <div class="checkout-layout" data-checkout>
+        <aside class="checkout-summary" aria-labelledby="summary-heading">
+          <details class="summary-details" data-summary-details>
+            <summary><span id="summary-heading">Order summary</span><span data-summary-total-toggle></span></summary>
+            <div class="summary" data-summary></div>
+          </details>
+        </aside>
+
+        <form class="checkout-form" data-checkout-form novalidate aria-labelledby="checkout-form-title">
+          <h2 id="checkout-form-title" class="visually-hidden">Your details</h2>
+          <div class="error-summary" data-error-summary tabindex="-1" hidden role="group" aria-label="Errors"></div>
+
+          <fieldset class="form-section">
+            <legend><span class="form-section__n mono">01</span> Contact</legend>
+            <div class="form-grid">
+              <div class="field field--wide">
+                <label for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required data-error="email-error" spellcheck="false" />
+                <p class="hint" id="email-hint">For the order confirmation and the tracking link.</p>
+                <p class="field-error" id="email-error"></p>
+              </div>
+              <div class="field field--wide">
+                <label for="phone">Phone <span class="optional">(optional)</span></label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="\+?[0-9\s\(\)\-]{7,20}" data-pattern-message="Enter a phone number with 7 to 20 digits, e.g. +380 67 123 4567." data-error="phone-error" />
+                <p class="field-error" id="phone-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="form-section__n mono">02</span> Delivery</legend>
+            <div class="delivery-options" role="radiogroup" aria-label="Delivery method">
+              <label class="option"><input type="radio" name="shipping" value="standard" checked required data-error="shipping-error" /><span class="option__text"><span class="option__name">Standard</span><span class="option__detail" data-ship-detail="standard"></span></span><span class="option__price" data-ship-price="standard"></span></label>
+              <label class="option"><input type="radio" name="shipping" value="express" data-error="shipping-error" /><span class="option__text"><span class="option__name">Express</span><span class="option__detail" data-ship-detail="express"></span></span><span class="option__price" data-ship-price="express"></span></label>
+              <label class="option"><input type="radio" name="shipping" value="pickup" data-error="shipping-error" /><span class="option__text"><span class="option__name">Studio pickup</span><span class="option__detail" data-ship-detail="pickup"></span></span><span class="option__price" data-ship-price="pickup"></span></label>
+            </div>
+            <p class="field-error" id="shipping-error"></p>
+
+            <fieldset class="address" data-address>
+              <legend class="visually-hidden">Shipping address</legend>
+              <div class="form-grid">
+                <div class="field field--wide">
+                  <label for="name">Full name</label>
+                  <input class="input" id="name" name="name" autocomplete="name" required minlength="2" data-error="name-error" />
+                  <p class="field-error" id="name-error"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="country">Country</label>
+                  <select class="select" id="country" name="country" autocomplete="country" required data-error="country-error">
+                    <option value="">Choose a country</option>
+                    <option value="UA">Ukraine</option>
+                    <option value="PL">Poland</option>
+                    <option value="DE">Germany</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="FR">France</option>
+                    <option value="GB">United Kingdom</option>
+                  </select>
+                  <p class="field-error" id="country-error"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="address1">Street and number</label>
+                  <input class="input" id="address1" name="address1" autocomplete="address-line1" required data-label="Street and number" data-required-message="Enter your street and house number." data-error="address1-error" />
+                  <p class="field-error" id="address1-error"></p>
+                </div>
+                <div class="field field--wide">
+                  <label for="address2">Apartment, floor <span class="optional">(optional)</span></label>
+                  <input class="input" id="address2" name="address2" autocomplete="address-line2" />
+                </div>
+                <div class="field">
+                  <label for="postcode">Postal code</label>
+                  <input class="input" id="postcode" name="postcode" autocomplete="postal-code" required data-error="postcode-error" aria-describedby="postcode-hint" />
+                  <p class="hint" id="postcode-hint" data-postcode-hint>Choose a country first.</p>
+                  <p class="field-error" id="postcode-error"></p>
+                </div>
+                <div class="field">
+                  <label for="city">City</label>
+                  <input class="input" id="city" name="city" autocomplete="address-level2" required data-error="city-error" />
+                  <p class="field-error" id="city-error"></p>
+                </div>
+              </div>
+            </fieldset>
+            <p class="pickup-note notice" data-pickup-note hidden>Pick up at Kiln, vul. Kurbasa 9, Lviv. We’ll email you when your order is wrapped and waiting on the shelf by the door.</p>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend><span class="form-section__n mono">03</span> Payment</legend>
+            <p class="notice notice--warn demo-pay">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></svg>
+              <span><strong>Demo store.</strong> Nothing is charged and nothing leaves your browser. Use the test card <code>4242 4242 4242 4242</code>, any future expiry date and any 3-digit CVC. Please don’t enter real card details.</span>
+            </p>
+            <div class="form-grid">
+              <div class="field field--wide">
+                <label for="cc-number">Card number</label>
+                <input class="input mono-input" id="cc-number" name="ccnumber" autocomplete="cc-number" inputmode="numeric" required maxlength="23" data-label="Card number" data-error="cc-number-error" placeholder="4242 4242 4242 4242" />
+                <p class="field-error" id="cc-number-error"></p>
+              </div>
+              <div class="field field--wide">
+                <label for="cc-name">Name on card</label>
+                <input class="input" id="cc-name" name="ccname" autocomplete="cc-name" required data-label="Name on card" data-required-message="Enter the name as it appears on the card." data-error="cc-name-error" />
+                <p class="field-error" id="cc-name-error"></p>
+              </div>
+              <div class="field">
+                <label for="cc-exp">Expiry date</label>
+                <input class="input mono-input" id="cc-exp" name="ccexp" autocomplete="cc-exp" inputmode="numeric" required maxlength="7" placeholder="MM / YY" data-label="Expiry date" data-required-message="Enter the expiry date as MM / YY." data-error="cc-exp-error" />
+                <p class="field-error" id="cc-exp-error"></p>
+              </div>
+              <div class="field">
+                <label for="cc-csc">Security code</label>
+                <input class="input mono-input" id="cc-csc" name="cccsc" autocomplete="cc-csc" inputmode="numeric" required pattern="\d{3,4}" maxlength="4" data-label="Security code" data-pattern-message="The security code is the 3 or 4 digits on the back of the card." data-required-message="Enter the 3 or 4 digit security code." data-error="cc-csc-error" />
+                <p class="field-error" id="cc-csc-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-section form-section--final">
+            <div class="field">
+              <label class="check check--terms">
+                <input type="checkbox" name="terms" value="yes" required data-label="Demo terms" data-required-message="Tick the box to confirm you know this is a demo." data-error="terms-error" />
+                <span>I understand Kiln is a demo shop: no pottery will be shipped and no money will move.</span>
+              </label>
+              <p class="field-error" id="terms-error"></p>
+            </div>
+            <div data-submit-error></div>
+            <button class="btn btn--accent btn--lg btn--block" type="submit" data-place-order>Place order</button>
+            <p class="secure-note muted">Your details are kept in this browser tab only.</p>
+          </div>
+        </form>
+      </div>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

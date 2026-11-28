@@ -1,0 +1,7 @@
+/* Cascade layers keep specificity predictable: later layers win regardless of selector weight. */
+@layer reset, tokens, base, components, pages, utilities;
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './pages.css';

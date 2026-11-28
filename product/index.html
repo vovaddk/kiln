@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Product · Kiln ceramics studio</title>
+    <meta name="description" content="Handmade stoneware from Kiln, a small ceramics studio in Lviv." />
+    <meta property="og:title" content="Product · Kiln ceramics studio" />
+    <!-- @include head -->
+    <!-- data-render="sync" below: the build makes this script render-blocking (see plugins/kiln-html.ts). -->
+    <script type="module" src="/src/pages/product.ts"></script>
+  </head>
+  <body data-page="product" data-render="sync">
+    <!-- @include header -->
+    <main id="main" class="product-page wrap" data-product-slug="">
+      <div data-product-root></div>
+      <section class="related" aria-labelledby="related-title" data-related hidden>
+        <div class="section-head">
+          <h2 id="related-title">Fired alongside</h2>
+          <a class="btn btn--ghost" href="%BASE%shop/" data-related-more>More like this</a>
+        </div>
+        <ul class="product-grid product-grid--compact" role="list" data-related-list></ul>
+      </section>
+    </main>
+    <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox__bar">
+        <h1 id="lightbox-title" data-lightbox-title>Image</h1>
+        <button class="icon-btn" type="button" data-close aria-label="Close zoom" autofocus>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="lightbox__stage" data-stage>
+        <div class="lightbox__art" data-art></div>
+      </div>
+      <div class="lightbox__tools">
+        <button class="icon-btn" type="button" data-lb-prev aria-label="Previous image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+        </button>
+        <button class="icon-btn" type="button" data-zoom-out aria-label="Zoom out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2M8 11h6" /></svg>
+        </button>
+        <output class="zoom-readout mono" data-readout aria-live="polite">100%</output>
+        <button class="icon-btn" type="button" data-zoom-in aria-label="Zoom in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2M11 8v6M8 11h6" /></svg>
+        </button>
+        <button class="icon-btn" type="button" data-lb-next aria-label="Next image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+        </button>
+      </div>
+      <p class="lightbox__hint mono">Scroll, pinch or double-tap to zoom · drag to move · +/− keys</p>
+    </dialog>
+    <!-- @include footer -->
+  </body>
+</html>

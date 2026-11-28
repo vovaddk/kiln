@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Order confirmed · Kiln ceramics studio</title>
+    <meta name="description" content="Your (pretend) Kiln order is confirmed." />
+    <meta property="og:title" content="Order confirmed · Kiln ceramics studio" />
+    <meta name="robots" content="noindex" />
+    <!-- @include head -->
+    <script type="module" src="/src/pages/order.ts"></script>
+  </head>
+  <body data-page="order" data-render="sync">
+    <!-- @include header -->
+    <main id="main" class="wrap order-page">
+      <ol class="steps" aria-label="Checkout progress">
+        <li class="is-done">Cart</li>
+        <li class="is-done">Details &amp; payment</li>
+        <li aria-current="step">Confirmation</li>
+      </ol>
+      <div data-order></div>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

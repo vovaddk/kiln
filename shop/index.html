@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shop all stoneware · Kiln ceramics studio</title>
+    <meta name="description" content="Browse handmade mugs, bowls, plates, vases, bottles and teaware. Filter by glaze colour, price and stock, all from the latest firings at Kiln." />
+    <meta property="og:title" content="Shop all stoneware · Kiln ceramics studio" />
+    <!-- @include head -->
+    <script type="module" src="/src/pages/shop.ts"></script>
+  </head>
+  <body data-page="shop">
+    <!-- @include header -->
+    <main id="main" class="shop">
+      <div class="wrap">
+        <header class="page-head">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="%BASE%">Home</a></li>
+              <li><span aria-current="page" data-crumb-current>Shop</span></li>
+            </ol>
+          </nav>
+          <h1 data-shop-title>Shop everything</h1>
+          <p class="lede" data-shop-intro>Every piece currently out of the kiln, from the smallest dip dish to the amphora.</p>
+        </header>
+
+        <div class="shop__layout">
+          <aside class="shop__aside" data-filters-home>
+            <form class="filters" id="filters" data-filters role="search" aria-labelledby="filters-title">
+              <div class="filters__head">
+                <h2 id="filters-title">Filter</h2>
+                <button type="button" class="btn btn--quiet" data-clear-filters>Clear all</button>
+              </div>
+
+              <div class="field">
+                <label for="f-q">Search</label>
+                <input class="input" id="f-q" name="q" type="search" placeholder="Bowl, celadon, tea…" autocomplete="off" enterkeyhint="search" />
+              </div>
+
+              <fieldset class="filters__group">
+                <legend>Form</legend>
+                <div data-category-options></div>
+              </fieldset>
+
+              <fieldset class="filters__group swatch-group">
+                <legend>Glaze colour</legend>
+                <div class="swatches swatches--filter" data-glaze-options></div>
+              </fieldset>
+
+              <fieldset class="filters__group">
+                <legend>Price</legend>
+                <div class="range" data-range>
+                  <div class="range__track">
+                    <label class="visually-hidden" for="f-min">Minimum price</label>
+                    <input type="range" id="f-min" name="min" step="5" />
+                    <label class="visually-hidden" for="f-max">Maximum price</label>
+                    <input type="range" id="f-max" name="max" step="5" />
+                  </div>
+                  <p class="range__values"><output for="f-min" data-min-out></output><output for="f-max" data-max-out></output></p>
+                </div>
+              </fieldset>
+
+              <label class="switch filters__group">
+                <span>In stock only</span>
+                <input type="checkbox" name="stock" value="1" role="switch" />
+              </label>
+            </form>
+          </aside>
+
+          <section class="shop__results" aria-labelledby="results-title">
+            <h2 id="results-title" class="visually-hidden">Products</h2>
+            <div class="toolbar">
+              <button class="btn btn--ghost filters-toggle" type="button" data-open-filters aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+                Filters <span class="filters-toggle__count" data-filter-count></span>
+              </button>
+              <p class="toolbar__count" data-result-count role="status">Loading pieces…</p>
+              <div class="toolbar__controls">
+                <div class="toolbar__sort">
+                  <label for="sort">Sort by</label>
+                  <select class="select" id="sort" name="sort" form="filters" data-sort>
+                    <option value="featured">Featured</option>
+                    <option value="newest">Newest firing</option>
+                    <option value="price-asc">Price, low to high</option>
+                    <option value="price-desc">Price, high to low</option>
+                    <option value="name">Name, A to Z</option>
+                  </select>
+                </div>
+                <fieldset class="view-toggle">
+                  <legend class="visually-hidden">Layout</legend>
+                  <label title="Grid"><input type="radio" name="view" value="grid" form="filters" checked /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" /></svg><span class="visually-hidden">Grid</span></label>
+                  <label title="List"><input type="radio" name="view" value="list" form="filters" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4.5" width="5" height="5" rx="1" /><rect x="4" y="14.5" width="5" height="5" rx="1" /><path d="M12 6h8M12 9h5M12 16h8M12 19h5" /></svg><span class="visually-hidden">List</span></label>
+                </fieldset>
+              </div>
+            </div>
+
+            <ul class="chips" role="list" data-active-filters aria-label="Active filters" hidden></ul>
+            <div data-results-status tabindex="-1"></div>
+
+            <ul class="product-grid" role="list" data-results aria-busy="true" aria-labelledby="results-title">
+              <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+              <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+              <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+              <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+              <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+              <li aria-hidden="true"><div class="card card--skeleton"><div class="card__media skeleton"></div><div class="skeleton skeleton-line" style="--w: 70%; height: 1.4em"></div><div class="skeleton skeleton-line" style="--w: 50%"></div><div class="skeleton skeleton-line" style="--w: 25%"></div></div></li>
+            </ul>
+
+            <div class="load-more" data-load-more hidden>
+              <p class="load-more__count" data-shown-count></p>
+              <div class="load-more__bar" aria-hidden="true"><span data-shown-bar></span></div>
+              <button class="btn btn--ghost btn--lg" type="button" data-more>Show more pieces</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <dialog id="filters-dialog" class="drawer drawer--left filters-drawer" closedby="any" aria-labelledby="filters-dialog-title">
+        <div class="drawer__head">
+          <h1 id="filters-dialog-title">Filters</h1>
+          <button class="icon-btn" type="button" data-close aria-label="Close filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div class="drawer__body" data-filters-dialog-body></div>
+        <div class="drawer__foot">
+          <button class="btn btn--accent btn--block btn--lg" type="button" data-close data-show-results>Show results</button>
+        </div>
+      </dialog>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

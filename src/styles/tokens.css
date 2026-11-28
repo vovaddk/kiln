@@ -1,0 +1,115 @@
+@font-face {
+  font-family: 'Gloock';
+  src: url('../assets/fonts/gloock-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../assets/fonts/schibsted-grotesk-latin-wght.woff2') format('woff2-variations');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('../assets/fonts/martian-mono-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+
+@layer tokens {
+  :root {
+    /* Colour scheme: follows the OS; the header toggle rewrites <meta name="color-scheme">. */
+    color-scheme: light dark;
+
+    &:has(> head > meta[name='color-scheme'][content='dark']) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+      color-scheme: light;
+    }
+
+    /* Type */
+    --font-display: 'Gloock', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-body: 'Schibsted Grotesk', 'Segoe UI', 'Helvetica Neue', sans-serif;
+    --font-mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', 'Menlo', monospace;
+
+    /* Fluid type scale, 320px → 1440px (ratio 1.2 → 1.333) */
+    --step--2: clamp(0.69rem, 0.67rem + 0.1vw, 0.75rem);
+    --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.94rem);
+    --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
+    --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.5rem);
+    --step-2: clamp(1.44rem, 1.29rem + 0.75vw, 2rem);
+    --step-3: clamp(1.73rem, 1.48rem + 1.25vw, 2.66rem);
+    --step-4: clamp(2.07rem, 1.68rem + 1.95vw, 3.55rem);
+    --step-5: clamp(2.49rem, 1.89rem + 3vw, 4.74rem);
+    --step-6: clamp(2.99rem, 2.05rem + 4.7vw, 6.31rem);
+
+    /* Fluid space scale */
+    --space-3xs: clamp(0.25rem, 0.23rem + 0.1vw, 0.31rem);
+    --space-2xs: clamp(0.5rem, 0.47rem + 0.15vw, 0.56rem);
+    --space-xs: clamp(0.75rem, 0.71rem + 0.2vw, 0.88rem);
+    --space-s: clamp(1rem, 0.95rem + 0.25vw, 1.13rem);
+    --space-m: clamp(1.5rem, 1.43rem + 0.35vw, 1.69rem);
+    --space-l: clamp(2rem, 1.89rem + 0.55vw, 2.38rem);
+    --space-xl: clamp(3rem, 2.79rem + 1.05vw, 3.75rem);
+    --space-2xl: clamp(4rem, 3.57rem + 2.15vw, 5.5rem);
+    --space-3xl: clamp(5rem, 4.14rem + 4.3vw, 8rem);
+
+    --wrap: 88rem;
+    --gutter: clamp(1rem, 0.4rem + 3vw, 3.25rem);
+    --header-h: 4.25rem;
+
+    --radius-s: 0.5rem;
+    --radius-m: 0.875rem;
+    --radius-l: 1.5rem;
+    --radius-pill: 999px;
+    /* The kiln-door arch: a semicircle on top of a rectangle. */
+    --radius-arch: 50vmax 50vmax var(--radius-m) var(--radius-m);
+
+    /* Colour — bisque paper by day, kiln embers by night */
+    --bg: light-dark(#f3ede3, #15110e);
+    --bg-raised: light-dark(#fbf8f3, #1e1814);
+    --bg-sunken: light-dark(#e9e1d4, #0e0b09);
+    --bg-art: light-dark(#e6dccd, #241d18);
+    --ink: light-dark(#211a15, #f1e9de);
+    --ink-muted: light-dark(#5d5148, #b5a89b);
+    --ink-faint: light-dark(#6b5f55, #998b7f);
+    --line: light-dark(#d5cab9, #3a3029);
+    --line-strong: light-dark(#a99a87, #5b4d42);
+
+    --accent: light-dark(#9a2e1b, #f07a4b);
+    --accent-hover: light-dark(#7d2414, #ff9468);
+    --accent-ink: light-dark(#fff7f0, #1b0f09);
+    --accent-soft: light-dark(#f1d9cf, #3a1f14);
+
+    --ok: light-dark(#3e6450, #9ccbb1);
+    --ok-soft: light-dark(#dbe8de, #1d2c24);
+    --warn: light-dark(#835300, #eab65a);
+    --warn-soft: light-dark(#f4e4c3, #33270f);
+    --danger: light-dark(#a3211a, #ff8f80);
+    --danger-soft: light-dark(#f6dad5, #3b1a16);
+
+    --focus: light-dark(#1f4fd1, #9fc0ff);
+    --shadow-s: 0 1px 2px light-dark(rgb(60 40 20 / 0.08), rgb(0 0 0 / 0.4));
+    --shadow-m: 0 10px 30px -12px light-dark(rgb(60 40 20 / 0.28), rgb(0 0 0 / 0.65));
+    --shadow-l: 0 30px 80px -24px light-dark(rgb(60 40 20 / 0.35), rgb(0 0 0 / 0.8));
+
+    /* Kiln glow used behind hero art; hotter at night. */
+    --glow-core: light-dark(#f3c39b, #9a3a16);
+    --glow-mid: light-dark(#ecd5bf, #3f1d10);
+    --glow: radial-gradient(60% 55% at 50% 72%, var(--glow-core) 0%, var(--glow-mid) 48%, transparent 76%);
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-fast: 140ms;
+    --dur: 240ms;
+    --dur-slow: 420ms;
+  }
+}
