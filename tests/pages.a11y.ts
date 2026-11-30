@@ -5,6 +5,16 @@ import { DEMO_CART, seedCart } from './helpers.ts';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
 async function audit(page: Page) {
+  // Axe samples one frame: let entrance and drawer animations finish, or it measures a
+  // half-faded button. Endless ones (loading skeletons) have no end to wait for.
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime as number))
+        .map((a) => a.finished),
+    ),
+  );
   const results = await new AxeBuilder({ page })
     .withTags(TAGS)
     // The fixed "Demo states" pill is a dev affordance, not page content.
